@@ -1,0 +1,370 @@
+    <!DOCTYPE html>
+    <html>
+    <head>
+    <title>Student Management System</title>
+
+    <style>
+    body{
+        margin:0;
+        font-family:Arial;
+        background:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1');
+        background-size:cover;
+        background-position:center;
+        color:white;
+        overflow-x:hidden;
+    }
+
+    /* Keyframes */
+    @keyframes fadeInUp{
+        0%{opacity:0; transform:translateY(30px);}
+        100%{opacity:1; transform:translateY(0);}
+    }
+    @keyframes slideSidebarIn{
+        0%{left:-220px;}
+        100%{left:0;}
+    }
+    @keyframes slideSidebarOut{
+        0%{left:0;}
+        100%{left:-220px;}
+    }
+    @keyframes buttonFade{
+        0%{opacity:0; transform:translateX(-20px);}
+        100%{opacity:1; transform:translateX(0);}
+    }
+
+    /* Login */
+    .login{
+        width:320px;
+        margin:100px auto;
+        background:rgba(0,0,0,0.7);
+        backdrop-filter:blur(10px);
+        padding:25px;
+        border-radius:10px;
+        text-align:center;
+        animation:fadeInUp 1s ease forwards;
+        box-shadow:0 8px 20px rgba(0,0,0,0.5);
+    }
+    .login img{
+        animation:fadeInUp 1s ease 0.2s forwards;
+    }
+    .login h2{
+        animation:fadeInUp 1s ease 0.4s forwards;
+    }
+    input{
+        width:100%;
+        padding:10px;
+        margin:8px 0;
+        border:none;
+        border-radius:5px;
+        transition:0.3s;
+        opacity:0;
+        animation:fadeInUp 1s ease forwards;
+    }
+    input:focus{
+        outline:none;
+        box-shadow:0 0 8px #00c6ff;
+    }
+    #user{animation-delay:0.6s;}
+    #pass{animation-delay:0.8s;}
+    button{
+        padding:10px;
+        background:#00c6ff;
+        border:none;
+        cursor:pointer;
+        width:100%;
+        border-radius:5px;
+        font-weight:bold;
+        transition:0.3s;
+        opacity:0;
+        animation:fadeInUp 1s ease forwards;
+        animation-delay:1s;
+    }
+    button:hover{
+        background:#009edc;
+        transform:translateY(-2px);
+    }
+
+    /* Sidebar */
+    .sidebar{
+        width:220px;
+        height:100vh;
+        position:fixed;
+        background:rgba(0,0,0,0.9);
+        padding:20px;
+        left:-220px;
+        display:none;
+        box-shadow:2px 0 15px rgba(0,0,0,0.5);
+        z-index:1000;
+    }
+    .sidebar.active{
+        display:block;
+        animation:slideSidebarIn 0.5s forwards;
+    }
+    .sidebar.closing{
+        animation:slideSidebarOut 0.5s forwards;
+    }
+    .sidebar h2{text-align:center; margin-bottom:30px;}
+    .sidebar button{
+        background:transparent;
+        color:white;
+        text-align:left;
+        margin:15px 0;
+        padding:8px 10px;
+        border-radius:5px;
+        opacity:0;
+    }
+    .sidebar.active button{
+        animation:buttonFade 0.5s forwards;
+    }
+    .sidebar button:hover{
+        background:#00c6ff;
+        transform:translateX(10px);
+    }
+
+    /* Main */
+    .main{
+        margin-left:240px;
+        padding:20px;
+        display:none;
+        transition:margin-left 0.5s;
+    }
+
+    /* Header */
+    .header{
+        background:rgba(0,0,0,0.85);
+        padding:15px;
+        border-radius:10px;
+        margin-bottom:20px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        animation:fadeInUp 0.8s;
+    }
+
+    /* Cards */
+    .card{
+        background:rgba(0,0,0,0.7);
+        padding:20px;
+        border-radius:10px;
+        margin-bottom:20px;
+        animation:fadeInUp 0.8s;
+    }
+
+    /* Table */
+    table{
+        width:100%;
+        border-collapse:collapse;
+    }
+    th,td{
+        padding:10px;
+        border-bottom:1px solid #555;
+        text-align:center;
+    }
+    .counter{
+        font-size:30px;
+        color:#00ffcc;
+    }
+    </style>
+    </head>
+
+    <body>
+
+    <!-- Login Page -->
+    <div class="login" id="loginPage">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" width="80">
+        <h2>Student Management</h2>
+        <input id="user" placeholder="Username">
+        <input id="pass" type="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p id="msg" style="color:red;"></p>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <h2>🎓 SMS</h2>
+        <button onclick="showPage('dashboard')">Dashboard</button>
+        <button onclick="showPage('add')">Add Student</button>
+        <button onclick="showPage('view')">View Students</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Main -->
+    <div class="main" id="main">
+
+    <div class="header">
+        <button onclick="toggleSidebar()" style="width:40px;">☰</button>
+        <h2>Student Management System</h2>
+        <span>Admin</span>
+    </div>
+
+    <!-- Dashboard Banner -->
+    <div class="card">
+        <img src="  https://tse2.mm.bing.net/th/id/OIP.-8KDcaFyXvaTqZUrG1OqrAHaDQ?rs=1&pid=ImgDetMain&o=7&rm=3"
+        style="width:100%; height:200px; object-fit:cover; border-radius:10px;">
+        <h2>Welcome to Dashboard</h2>
+    </div>
+
+    <!-- Dashboard Counter -->
+    <div id="dashboard" class="card">
+        <h3>Total Students</h3>
+        <div class="counter" id="total">0</div>
+    </div>
+
+    <!-- Add Student -->
+    <div id="add" class="card" style="display:none;">
+        <h3>Add Student</h3>
+        <input id="name" placeholder="Name">
+        <input id="age" placeholder="Age">
+        <input id="course" placeholder="Course">
+        <button onclick="addStudent()">Add</button>
+    </div>
+
+    <!-- View Students -->
+    <div id="view" class="card" style="display:none;">
+        <h3>Student List</h3>
+        <input id="search" placeholder="Search by name" onkeyup="searchStudent()">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Course</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody id="table"></tbody>
+        </table>
+    </div>
+
+    </div>
+
+    <script>
+    // LOGIN
+    function login(){
+        let u=document.getElementById("user").value;
+        let p=document.getElementById("pass").value;
+
+        if(u=="laxman" && p=="112006"){
+            document.getElementById("loginPage").style.display="none";
+            let sb=document.getElementById("sidebar");
+            sb.style.display="block";
+            sb.classList.add("active");
+            document.getElementById("main").style.display="block";
+            updateCounter();
+        }else{
+            document.getElementById("msg").innerText="Invalid Login";
+        }
+    }
+
+    // LOGOUT
+    function logout(){
+        // Animate sidebar closing
+        let sb=document.getElementById("sidebar");
+        sb.classList.add("closing");
+        setTimeout(()=>{location.reload();},500);
+    }
+
+    // SIDEBAR
+    function toggleSidebar(){
+        let sb=document.getElementById("sidebar");
+        sb.classList.toggle("active");
+    }
+
+    // PAGE SWITCH
+    function showPage(page){
+        document.getElementById("dashboard").style.display="none";
+        document.getElementById("add").style.display="none";
+        document.getElementById("view").style.display="none";
+
+        document.getElementById(page).style.display="block";
+
+        if(page=="view") loadStudents();
+        if(page=="dashboard") updateCounter();
+    }
+
+    // STORAGE
+    function getStudents(){
+        return JSON.parse(localStorage.getItem("students")) || [];
+    }
+
+    function saveStudents(data){
+        localStorage.setItem("students",JSON.stringify(data));
+    }
+
+    // ADD
+    function addStudent(){
+        let name=document.getElementById("name").value;
+        let age=document.getElementById("age").value;
+        let course=document.getElementById("course").value;
+
+        if(name==""||age==""||course==""){
+            alert("Fill all fields");
+            return;
+        }
+
+        let students=getStudents();
+        students.push({name,age,course});
+        saveStudents(students);
+
+        document.getElementById("name").value="";
+        document.getElementById("age").value="";
+        document.getElementById("course").value="";
+
+        updateCounter();
+        alert("Student Added");
+    }
+
+    // LOAD
+    function loadStudents(){
+        let students=getStudents();
+        let table=document.getElementById("table");
+        table.innerHTML="";
+
+        students.forEach((s,index)=>{
+            table.innerHTML+=`
+            <tr>
+                <td>${s.name}</td>
+                <td>${s.age}</td>
+                <td>${s.course}</td>
+                <td><button onclick="deleteStudent(${index})">Delete</button></td>
+            </tr>`;
+        });
+    }
+
+    // DELETE
+    function deleteStudent(index){
+        let students=getStudents();
+        students.splice(index,1);
+        saveStudents(students);
+        loadStudents();
+        updateCounter();
+    }
+
+    // SEARCH
+    function searchStudent(){
+        let value=document.getElementById("search").value.toLowerCase();
+        let students=getStudents();
+        let table=document.getElementById("table");
+        table.innerHTML="";
+
+        students.forEach((s,index)=>{
+            if(s.name.toLowerCase().includes(value)){
+                table.innerHTML+=`
+                <tr>
+                    <td>${s.name}</td>
+                    <td>${s.age}</td>
+                    <td>${s.course}</td>
+                    <td><button onclick="deleteStudent(${index})">Delete</button></td>
+                </tr>`;
+            }
+        });
+    }
+
+    // COUNTER
+    function updateCounter(){
+        document.getElementById("total").innerText=getStudents().length;
+    }
+    </script>
+
+    </body>
+    </html>
